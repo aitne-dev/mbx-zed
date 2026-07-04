@@ -1,0 +1,11 @@
+id = "mbx"
+name = "MBX"
+description = "syntax highlighting for .mbx files"
+version = "0.1.0"
+authors = ["Arcelyth"]
+schema_version = 1
+repository = "https://github.com/aitne-dev/mbx-zed"
+
+[grammars.mbx]
+repository = "https://github.com/aitne-dev/tree-sitter-mbx"
+rev = "839fe6daa6ca4f36a34aaaecb6dbef115a7ad9f7"
