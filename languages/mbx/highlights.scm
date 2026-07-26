@@ -1,4 +1,5 @@
-;; moonbit
+;; --- moonbit :  https://github.com/moonbitlang/tree-sitter-moonbit/blob/main/queries/highlights.scm
+
 ;; Interpolation
 
 (interpolator) @none
@@ -196,7 +197,7 @@
   "=" "+=" "-=" "*=" "/=" "%="
   "<" ">" ">=" "<=" "==" "!="
   "&&" "||"
-  "|>"
+  "|>" "<|" "<+" "<?"
   "=>" "->"
   "!" "!!" "?"
 ] @operator
@@ -307,7 +308,8 @@
 
 (ERROR) @error
 
-;; mbx
+
+;; --- mbx
 
 (mbx_opening_element name: (identifier) @tag)
 (mbx_closing_element name: (identifier) @tag)
@@ -323,3 +325,12 @@
 
 "=" @operator
 
+(mbx_css_block
+  "${" @attribute 
+  "}$" @attribute)
+
+(mbx_css_text) @punctuation.special
+
+(mbx_css_expand
+  "!" @keyword.import
+  (string) @constant)
